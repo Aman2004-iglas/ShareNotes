@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #435570 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgb(107, 124, 170);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #394783;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #4a6cf7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a5ae0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 108, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #e9ecef;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .note-card {
+            background: rgb(111, 142, 209);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .note-header {
+            padding: 20px;
+            background: #7f8ecc;
+            color: rgb(17, 15, 15);
+        }
+
+        .note-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .note-date {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .note-content {
+            padding: 20px;
+            flex-grow: 1;
+            color: #495057;
+            line-height: 1.6;
+        }
+
+        .note-actions {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: white;
+            color: #4a6cf7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .btn-icon:hover {
+            background: #4a6cf7;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin: 40px 0;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #dee2e6;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h2 {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .Whatsapp{
+            color: #423333;
+            background-color: #73757c;
+            border-radius: 10px;
+            text-decoration: none;
+            align-self: center;
+            padding: 5px 7px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .header-actions {
+                justify-content: center;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sticky-note"></i> My Notes</h1>
+            <div class="header-actions">
+                <a href="/notes/new" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Note
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </header>
+
+        <% if (notes.length > 0) { %>
+            <div class="notes-grid">
+                <% notes.forEach(note => { %>
+                    <div class="note-card">
+                        <div class="note-header">
+                            <h3 class="note-title"><%= note.title %></h3>
+                            <div class="note-date">
+                                <i class="far fa-clock"></i> <%= note.createdAt.toLocaleString() %>
+                            </div>
+                        </div>
+                        <div class="note-content">
+                            <p><%= note.content %></p>
+                        </div>
+
+                        
+                        <div class="note-actions">
+<!-- important sharing  -->
+  <% 
+    // Format WhatsApp message
+    let msg = `Created by: ${note.title}\nContent: ${note.content}`;
+    let encodedMsg = encodeURIComponent(msg);
+  %>
+
+                 <a href="https://wa.me/?text=<%= encodedMsg %>" 
+                      class="Whatsapp" 
+                      title="Share on WhatsApp" 
+                      target="_blank" 
+                      rel="noopener noreferrer" >
+                      Share
+                 </a>
+
+
+                            <a href="/notes/edit/<%= note._id %>" class="btn-icon" title="Edit Note">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form action="/notes/delete/<%= note._id %>?_method=DELETE" method="POST">
+                               <button type="submit" style="padding: 8px 17px; background: #ff6b6b; color: white; border: none; border-radius: 8px; cursor: pointer;">🗑️ Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div class="empty-state">
+                <i class="fas fa-sticky-note"></i>
+                <h2>No notes found</h2>
+                <p>You haven't created any notes yet. Get started by adding your first note!</p>
+                <a href="/notes/new" class="btn btn-primary" style="margin-top: 20px;">
+                    <i class="fas fa-plus"></i> Create Your First Note
+                </a>
+            </div>
+        <% } %>
+
+        <footer>
+            <p>© 2023 Notes App | Made Aman Verma <i class="fas fa-heart" style="color: #ff6b6b;"></i></p>
+        </footer>
+    </div>
+</body>
+</html>
